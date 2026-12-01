@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.3](https://github.com/camptocamp/odoo-platform-charts/compare/offsite-backups-0.2.2...offsite-backups-0.2.3) (2026-12-01)
+
+
+### Bug Fixes
+
+* **offsite-backups:** compare filestore by checksum ([53d59ef](https://github.com/camptocamp/odoo-platform-charts/commit/53d59ef7b809e7899631f715e19b7dd4588789fd))
+
 ## [0.2.2](https://github.com/camptocamp/odoo-platform-charts/compare/offsite-backups-0.2.1...offsite-backups-0.2.2) (2026-11-16)
 
 
