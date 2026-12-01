@@ -260,6 +260,10 @@ odoo:
   # workers | hybrid
   mode: workers
 
+  # Maximum number of HTTP threads of the thread pods (ODOO_MAX_HTTP_THREADS).
+  # Empty: computed from db_maxconn up to Odoo 19, 2 * CPU count + 1 (of the node) from Odoo 20.
+  max_http_threads: ""
+
   storage:
     account_url: "dummy"
     use_aad: '1'
