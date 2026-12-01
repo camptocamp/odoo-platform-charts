@@ -128,8 +128,15 @@ spec:
             - name: CRON_POD
               value: "True"
             {{- else if eq .pod_type "thread" }}
+            {{- if .Values.odoo.max_http_threads }}
+            - name: ODOO_MAX_HTTP_THREADS
+              value: {{ .Values.odoo.max_http_threads | quote }}
+            {{- else if lt .Values.odoo.odoo_version 20.0 }}
+            {{- /* Up to Odoo 19, a non-integer value makes Odoo compute the limit from db_maxconn.
+                   Odoo 20 requires an integer and defaults to 2 * CPU count + 1 when unset. */}}
             - name: ODOO_MAX_HTTP_THREADS
               value: "True"
+            {{- end }}
             {{- end }}
             {{- include "odoo.common-environment" . | nindent 12 }}
           envFrom:
