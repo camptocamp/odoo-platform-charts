@@ -84,7 +84,7 @@ A single deployment handles HTTP requests, cron jobs, and longpolling.
 │  [init] marabunta-setup                 │   │  [init] marabunta-setup                  │
 │  [init] preinit-manager (MUST_ONLY_WAIT)│   │  [init] preinit-manager  (MUST_BACKUP)   │
 │                                         │   │  [init] marabunta-migration              │
-│  ODOO_MAX_HTTP_THREADS=True             │   │  CRON_POD=True                           │
+│  ODOO_MAX_HTTP_THREADS=True (< Odoo 20) │   │  CRON_POD=True                           │
 │  WORKERS=0  (threaded mode)             │   │                                          │
 │                                         │   │  [container] odoo                        │
 │  [container] odoo                       │   │  [container] nginx                       │
@@ -676,7 +676,7 @@ Key logic inside `odoo.deployment`:
   - `preinit-manager`: contacts Celebrimbor; sets `MUST_BACKUP=true` for `cron`/`worker` on prod, `MUST_ONLY_WAIT=true` for `thread`/`queuejob`
   - `marabunta-migration`: runs the DB migration — only created for `cron` and `worker` pod types; uses `gosu odoo migrate` for old image flavour, `migrate` for new
 - **Main containers**:
-  - `odoo`: sets `CRON_POD=True` for cron type, `ODOO_MAX_HTTP_THREADS=True` for thread type; resources dispatched to `odoo.physical-resources-cron/thread/worker`
+  - `odoo`: sets `CRON_POD=True` for cron type; for thread type, `ODOO_MAX_HTTP_THREADS` from `odoo.max_http_threads`, otherwise `True` up to Odoo 19 (limit computed from `db_maxconn`) and unset from Odoo 20 (which requires an integer); resources dispatched to `odoo.physical-resources-cron/thread/worker`
   - `nginx`: reads from `nginx-config` ConfigMap; fixed resources from `resources.nginx`
   - `odoohealthz`: reads from both the pod-type ConfigMap and `odoohealthz-config`; fixed resources from `resources.odoohealthz`
 - **Volumes**: always creates `marabunta-tmp` emptyDir; merges `volumes.odoo` from values

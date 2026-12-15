@@ -127,6 +127,7 @@ helm install my-odoo ./odoo -f my-values.yaml
 | `odoo.env` | Environment (`integration`, `prod`, `labs`, …) | `integration` |
 | `odoo.instance_type` | Instance sizing profile (`standard`, `large`, `xlarge`) | `standard` |
 | `odoo.mode` | Deployment mode: `workers` or `hybrid` | `workers` |
+| `odoo.max_http_threads` | Maximum HTTP threads of the thread pods (`ODOO_MAX_HTTP_THREADS`). Empty: computed from `db_maxconn` up to Odoo 19, `2 * CPU count + 1` (of the node) from Odoo 20 | `""` |
 | `odoo.base_url` | Odoo base URL | `""` |
 | `odoo.report_url` | Odoo report URL | `""` |
 | `odoo.log_handler` | Log handler configuration | `:INFO,azure:ERROR` |
