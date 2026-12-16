@@ -1,5 +1,12 @@
 # Odoo Chart Changelog
 
+## [5.9.1](https://github.com/camptocamp/odoo-platform-charts/compare/odoo-5.9.0...odoo-5.9.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* do not set ODOO_MAX_HTTP_THREADS=True on Odoo 20 ([#228](https://github.com/camptocamp/odoo-platform-charts/issues/228)) ([8bcbec4](https://github.com/camptocamp/odoo-platform-charts/commit/8bcbec4e6380b89e2989339a35d21e0ec1c23ae1)), closes [#227](https://github.com/camptocamp/odoo-platform-charts/issues/227)
+
 ## [5.9.0](https://github.com/camptocamp/odoo-platform-charts/compare/odoo-5.8.0...odoo-5.9.0) (2026-11-18)
 
 
