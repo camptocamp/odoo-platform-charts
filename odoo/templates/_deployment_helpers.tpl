@@ -147,7 +147,7 @@ spec:
                 optional: true
           ports:
             - containerPort: 8069
-              name: odoo
+              name: odoocore
             - containerPort: 8072
               name: longpolling
           {{- with .Values.odoo.livenessProbe }}
@@ -176,9 +176,6 @@ spec:
           {{- else }}
             {{- include "odoo.physical-resources-worker" . | nindent 12 }}
           {{ end }}
-          ports:
-            - containerPort: 8069
-              name: odoocore
         - name: nginx
           image: "{{ .Values.image.nginx.repository }}:{{ .Values.image.nginx.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
