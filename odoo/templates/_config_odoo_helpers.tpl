@@ -38,19 +38,14 @@ data:
   ODOO_SESSION_REDIS_PREFIX: {{ include "odoo.name" . }}
   {{- end }}
   RUNNING_ENV: {{ .Values.odoo.env }}
-  {{- if gt .Values.odoo.odoo_version 17.0 }}
-  {{- if eq .pod_type "queuejob" }}
-  SERVER_WIDE_MODULES: {{ printf "%s,queue_job" (.Values.odoo.server_wide_modules | default "web,session_redis,logging_json") }}
-  {{- else }}
-  SERVER_WIDE_MODULES: {{ .Values.odoo.server_wide_modules | default "web,session_redis,logging_json" }}
+  {{- $server_wide_modules := list "web" "session_redis" "logging_json" }}
+  {{- if ge .Values.odoo.odoo_version 19.0 }}
+  {{- /* Odoo 19.0 requires base in the server wide modules, and logs a line to add it when missing */}}
+  {{- $server_wide_modules = prepend $server_wide_modules "base" }}
+  {{- else if le .Values.odoo.odoo_version 17.0 }}
+  {{- $server_wide_modules = append $server_wide_modules "attachment_azure" }}
   {{- end }}
-  {{- else }}
-  {{- if eq .pod_type "queuejob" }}
-  SERVER_WIDE_MODULES: {{ printf "%s,queue_job" (.Values.odoo.server_wide_modules | default "web,attachment_azure,session_redis,logging_json") }}
-  {{- else }}
-  SERVER_WIDE_MODULES: {{ .Values.odoo.server_wide_modules | default "web,attachment_azure,session_redis,logging_json" }}
-  {{- end }}
-  {{- end }}
+  SERVER_WIDE_MODULES: {{ .Values.odoo.server_wide_modules | default (join "," $server_wide_modules) }}{{ if eq .pod_type "queuejob" }},queue_job{{ end }}
   SERVER_ENV_CONFIG: {{ toYaml .Values.odoo.server_env_config | indent 2 | default "" }}
   LOG_HANDLER: {{ .Values.odoo.log_handler | default ":INFO,werkzeug:ERROR,azure:ERROR" }}
   LOG_LEVEL: {{ .Values.odoo.log_level | default "info" }}

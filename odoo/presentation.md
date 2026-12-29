@@ -242,7 +242,7 @@ Key env vars configured:
 | `AZURE_STORAGE_*` | `odoo.storage` (3 auth modes: AAD / connection string / account key) |
 | `WORKERS`, `LIMIT_MEMORY_SOFT/HARD` | Instance type + pod type quotas |
 | `DB_MAXCONN`, `MAX_CRON_THREADS` | Instance type + pod type quotas |
-| `SERVER_WIDE_MODULES` | Version-aware: differs between Odoo ≤17 and ≥18 |
+| `SERVER_WIDE_MODULES` | Version-aware: differs between Odoo ≤17, 18 and ≥19 |
 | `MARABUNTA_MODE`, `MIGRATE` | `odoo.marabunta` values |
 | `ODOO_SESSION_REDIS_URL` | `odoo.redis.enabled` |
 | `LOG_HANDLER`, `LOG_LEVEL` | `odoo.log_handler`, `odoo.log_level` |
@@ -281,10 +281,13 @@ The chart expects these secrets to exist before deployment:
 The chart explicitly handles differences between Odoo versions:
 
 ```
-odoo_version > 17.0  →  SERVER_WIDE_MODULES = "session_redis,logging_json"
+odoo_version ≥ 19.0  →  SERVER_WIDE_MODULES = "base,web,session_redis,logging_json"
+                         (Odoo 19 requires base and logs a line to add it when missing)
+
+odoo_version > 17.0  →  SERVER_WIDE_MODULES = "web,session_redis,logging_json"
                          (Azure attachment handling moved to Odoo core in v18)
 
-odoo_version ≤ 17.0  →  SERVER_WIDE_MODULES = "attachment_azure,session_redis,logging_json"
+odoo_version ≤ 17.0  →  SERVER_WIDE_MODULES = "web,session_redis,logging_json,attachment_azure"
                          (Azure filestore requires the attachment_azure addon)
 ```
 
@@ -648,7 +651,7 @@ Named templates defined:
 The template is called with an injected `pod_type` key (`worker`, `thread`, `cron`, or `queuejob`) and dispatches:
 - **Azure storage** env vars: three mutually exclusive branches depending on whether AAD (`use_aad`), connection string, or account key authentication is configured
 - **Internal resource env vars** (`WORKERS`, `LIMIT_MEMORY_SOFT`, `LIMIT_MEMORY_HARD`): dispatched to the appropriate `odoo.internal-resources-*` quota template based on `pod_type`
-- **`SERVER_WIDE_MODULES`**: version-aware logic — for Odoo ≥18.0 the `attachment_azure` module is omitted (moved to core); for the `queuejob` pod type, `,queue_job` is appended
+- **`SERVER_WIDE_MODULES`**: version-aware logic — `attachment_azure` is added up to Odoo 17.0 (moved to core in 18.0) and `base` from Odoo 19.0; for the `queuejob` pod type, `,queue_job` is appended
 - **Component limits** (`DB_MAXCONN`, `MAX_CRON_THREADS`, etc.): dispatched via `odoo.component-limits` with per-pod-type defaults (`max_conn: 20` for cron/thread, `5` for worker/queuejob; `max_cron: 2` for cron, `1` for worker, `0` for thread/queuejob)
 - **All other vars**: `ODOO_BASE_URL`, `ODOO_REPORT_URL`, `DEMO`, `MARABUNTA_MODE`, `MARABUNTA_ALLOW_SERIE`, `MIGRATE`, `ODOO_CLOUD_PLATFORM_UNSAFE`, `ODOO_LOGGING_JSON`, `RUNNING_ENV`, `LOG_HANDLER`, `LOG_LEVEL`, `UNACCENT`, `KWKHTMLTOPDF_SERVER_URL`, `PGCLIENTENCODING`, and optionally `ODOO_SESSION_REDIS`, `ODOO_SESSION_REDIS_PREFIX`, `ODOO_QUEUE_JOB_CHANNELS`
 
