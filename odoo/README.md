@@ -109,7 +109,7 @@ helm install my-odoo ./odoo -f my-values.yaml
 | `image.odoo.repository` | Odoo image repository | `ghcr.io/camptocamp/customer_odoo` |
 | `image.odoo.tag` | Odoo image tag | `xx.0.1.0.0` |
 | `image.nginx.repository` | Nginx image repository | `camptocamp.azurecr.io/odoo/odoo-nginx` |
-| `image.nginx.tag` | Nginx image tag | `xx.0-1.12.1` |
+| `image.nginx.tag` | Nginx image tag | `1.12.2` |
 | `image.odoohealthz.repository` | Health check sidecar repository | `camptocamp.azurecr.io/odoo/odoo-k8s-healthz` |
 | `image.odoohealthz.tag` | Health check sidecar tag | `app-1.8.0` |
 | `image.preinit_manager.repository` | Pre-init manager repository | `camptocamp.azurecr.io/odoo/odoo-preinit-manager` |
