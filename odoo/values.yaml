@@ -45,7 +45,7 @@ image:
     tag: xx.0.1.0.0
   nginx:
     repository: camptocamp.azurecr.io/ghcrio/camptocamp/docker-odoo-nginx
-    tag: xx.0-1.12.1
+    tag: 1.12.2
   odoohealthz:
     repository: camptocamp.azurecr.io/ghcrio/camptocamp/odoo-k8s-healthz
     tag: app-1.8.0
