@@ -1,5 +1,13 @@
 # Odoo Chart Changelog
 
+## [5.10.0](https://github.com/camptocamp/odoo-platform-charts/compare/odoo-5.9.1...odoo-5.10.0) (2026-12-29)
+
+
+### Features
+
+* **odoo:** default nginx image to 1.12.2 ([7a657e7](https://github.com/camptocamp/odoo-platform-charts/commit/7a657e7a434a1937c9d34971768f494dbb36180f))
+* **odoo:** default nginx image to 1.13.0 ([55cd4b6](https://github.com/camptocamp/odoo-platform-charts/commit/55cd4b6292d5ae7ee51467821e8995f32c93c6bd))
+
 ## [5.9.1](https://github.com/camptocamp/odoo-platform-charts/compare/odoo-5.9.0...odoo-5.9.1) (2026-12-16)
 
 
