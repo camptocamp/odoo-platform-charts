@@ -247,7 +247,9 @@ nginx:
   # resolver is normally not set, there is a startup script that guesses if
   # from /etc/resolv.conf
   # resolver: ""
-  # realIPFrom: ""
+  # Trust X-Forwarded-For from these addresses (Traefik), so nginx and Odoo
+  # see the client's IP. The network policy only lets cluster pods reach nginx.
+  realIPFrom: "10.0.0.0/8"
 
 odoo:
   odoo_version: 18.0
