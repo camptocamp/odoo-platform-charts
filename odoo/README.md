@@ -263,6 +263,7 @@ When `cpu_limit_enabled` is `true`, the CPU limit uses the corresponding `overri
 | `nginx.cacheSize` | Cache Size | `"10m"` |
 | `nginx.pdfContent` | Disable byte-range for PDF content [see details](https://github.com/camptocamp/docker-odoo-nginx/pull/29) | `""` |
 | `nginx.secureCookies` | Enable secure cookies | `""` |
+| `nginx.realIPFrom` | Addresses trusted to send `X-Forwarded-For` (the cluster's Traefik pods); empty to disable | `"10.0.0.0/8"` |
 
 ### Metrics
 
