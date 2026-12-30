@@ -1,5 +1,12 @@
 # Odoo Chart Changelog
 
+## [5.10.1](https://github.com/camptocamp/odoo-platform-charts/compare/odoo-5.10.0...odoo-5.10.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **odoo:** load base server-wide on Odoo 19.0 and later ([671ee73](https://github.com/camptocamp/odoo-platform-charts/commit/671ee73423771d302ececdd77865cdefe559a4e6))
+
 ## [5.10.0](https://github.com/camptocamp/odoo-platform-charts/compare/odoo-5.9.1...odoo-5.10.0) (2026-12-29)
 
 
