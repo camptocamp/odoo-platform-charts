@@ -98,6 +98,9 @@ separateOdooComponents: false
 # this will allow to specify how to deploy service on nodes
 tolerations: []
 rollingupdatechart: False
+# Run a VACUUM FULL right before the pre-migration dump.
+# Lengthens the downtime: see the README before enabling it.
+vacuumbeforedump: False
 spreadOdooPodsOverNodes:
   enabled: true
   maxSkew: 1
