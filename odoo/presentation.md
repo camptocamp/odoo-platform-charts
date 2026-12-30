@@ -869,6 +869,7 @@ The nginx image reads these variables to configure itself at container start.
 - Azure Key Vault credentials (`VAULT_NAME`, `CERT_NAME`, `TENANT_ID`, `CLIENT_ID`) — used to authenticate to Azure and retrieve the Celebrimbor certificate
 - Odoo context (`CUSTOMER_NAME`, `ODOO_ENV`, optionally `LAB_NAME`) — used by the preinit manager to identify which instance it is coordinating
 - `MIGRATION_FILE_PATH`: always `/tmp/migration.yml` — path where `marabunta-setup` copies the migration spec
+- `VACUUM_BEFORE_DUMP`: from `vacuumbeforedump` — run a `VACUUM FULL` right before requesting the pre-migration dump
 - `CELEBRIMBOR_SVC`: URL of the Celebrimbor service (default `http://celebrimbor.celebrimbor.svc.cluster.local`) — the preinit manager contacts this to verify migration eligibility and trigger backups
 - `ONERING_SVC`: optional URL of the Onering orchestration service
 
